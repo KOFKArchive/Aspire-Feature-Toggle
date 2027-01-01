@@ -2,6 +2,8 @@
 
 A VS Code extension that turns the features of an Aspire AppHost on and off, and starts or stops the AppHost.
 
+![The Aspire Feature Toggle panel, with a button for each app. Enabled apps are green, and Start and Stop are at the top right.](media/Example.png)
+
 ## Use
 
 1. Click the Aspire Feature Toggle icon in the activity bar, or run **Aspire Feature Toggle: Open**.
