@@ -39,7 +39,7 @@ export function openPanel(context: vscode.ExtensionContext): void {
         },
     );
     currentPanel = panel;
-    panel.iconPath = vscode.Uri.joinPath(mediaUri, "toggle.svg");
+    panel.iconPath = vscode.Uri.joinPath(mediaUri, "icon.png");
 
     const stop = attachPanel(panel.webview, context);
     panel.webview.html = buildHtml(panel.webview, context.extensionUri);
@@ -108,7 +108,10 @@ async function writeFeature(
     const bom = text.startsWith("\uFEFF") ? "\uFEFF" : "";
     const updated =
         bom + setFeatureEnabled(text.slice(bom.length), name, enabled);
-    await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(updated));
+    await vscode.workspace.fs.writeFile(
+        file,
+        new TextEncoder().encode(updated),
+    );
 }
 
 async function readFeatures(file: vscode.Uri): Promise<Feature[]> {
@@ -221,9 +224,7 @@ function attachPanel(
             return;
         }
         // Save what the AppHost is about to read. An unreadable file is reported by refresh.
-        startedWith = JSON.stringify(
-            await readFeatures(file).catch(() => []),
-        );
+        startedWith = JSON.stringify(await readFeatures(file).catch(() => []));
         await startAppHost(folder);
     };
 

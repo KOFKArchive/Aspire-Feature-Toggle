@@ -3,7 +3,8 @@
   "displayName": "Aspire Feature Toggle",
   "description": "Turn the features of an Aspire AppHost on and off, and start or stop it.",
   "version": "0.1.0",
-  "publisher": "local",
+  "publisher": "KOFK",
+  "icon": "media/icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
